@@ -21,10 +21,18 @@ export default function CableForm({ onCalc }) {
   };
 
   return (
-    <Paper elevation={3} sx={{ padding: 2, borderRadius: 2 }}>
+    <Paper elevation={3} sx={{ padding: 2, borderRadius: 2, position: 'relative' }}>
+      <Box sx={{ position: 'absolute', right: 16, top: 16, width: 180 }}>
+        <img src="/assets/cable.svg" alt="Referencia cable" style={{ width: '100%' }} />
+      </Box>
+
       <Typography variant="h6" gutterBottom>
         Dimensionamiento de Cable
       </Typography>
+      <Typography variant="body2" sx={{ mb: 2 }}>
+        Calcula sección de conductor según potencia, tensión y factores de corrección.
+      </Typography>
+
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6} md={4}>
           <TextField

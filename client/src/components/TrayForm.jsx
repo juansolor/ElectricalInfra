@@ -11,10 +11,18 @@ export default function TrayForm({ onCalc }) {
     setCables((c) => c.map((row, idx) => (idx === i ? { ...row, [key]: Number(val) } : row)));
 
   return (
-    <Paper elevation={3} sx={{ padding: 2, borderRadius: 2 }}>
+    <Paper elevation={3} sx={{ padding: 2, borderRadius: 2, position: 'relative' }}>
+      <Box sx={{ position: 'absolute', right: 16, top: 16, width: 180 }}>
+        <img src="/assets/tray.svg" alt="Referencia bandeja" style={{ width: '100%' }} />
+      </Box>
+
       <Typography variant="h6" gutterBottom>
         Bandeja Portacables
       </Typography>
+      <Typography variant="body2" sx={{ mb: 2 }}>
+        Calcula el ancho necesario de bandeja a partir de diámetros y factor de llenado.
+      </Typography>
+
       {cables.map((c, i) => (
         <Grid container spacing={2} key={i}>
           <Grid item xs={6} sm={4}>

@@ -5,10 +5,13 @@ import CablePage from './CablePage.jsx'
 import ConduitPage from './ConduitPage.jsx'
 import TrayPage from './TrayPage.jsx'
 import PanelPage from './PanelPage.jsx'
+import ResultPanel from '../components/ResultPanel.jsx'
+import BomPage from './BomPage.jsx'
 
 export default function App() {
   const [result, setResult] = useState(null)
   const [endpoint, setEndpoint] = useState('')
+  const [bomList, setBomList] = useState([])
   const API = import.meta.env.VITE_API || 'http://localhost:4000'
   const USE_LOCAL = import.meta.env.VITE_USE_LOCAL === 'true'
 
@@ -72,6 +75,18 @@ export default function App() {
     return std.default || std
   }
 
+  const addBom = (bom, source = '') => {
+    // flatten bom into items with type, key and qty (per length)
+    const items = []
+    if (!bom) return
+    Object.entries(bom).forEach(([k, v]) => {
+      if (Array.isArray(v)) {
+        v.forEach(entry => items.push({ category: k, ...entry }))
+      }
+    })
+    setBomList((b) => [...b, { source, items }])
+  }
+
   return (
     <div style={{ fontFamily: 'sans-serif' }}>
       <NavBar />
@@ -82,14 +97,11 @@ export default function App() {
           <Route path="/conduit" element={<ConduitPage onCalc={onCalc} />} />
           <Route path="/tray" element={<TrayPage onCalc={onCalc} />} />
           <Route path="/panel" element={<PanelPage onCalc={onCalc} />} />
+          <Route path="/bom" element={<BomPage bomList={bomList} setBomList={setBomList} />} />
         </Routes>
 
-        <section style={{ marginTop: 24 }}>
-          <h2>Resultado {endpoint && <small>({endpoint})</small>}</h2>
-          <pre style={{ background: '#111', color: '#0f0', padding: 12, borderRadius: 8, overflow: 'auto' }}>
-            {result ? JSON.stringify(result, null, 2) : '—'}
-          </pre>
-        </section>
+        <ResultPanel endpoint={endpoint} result={result} onAddBom={addBom} />
+
       </main>
     </div>
   )

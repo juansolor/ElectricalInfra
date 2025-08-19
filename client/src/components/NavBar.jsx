@@ -19,6 +19,7 @@ export default function NavBar() {
           <Link component={RouterLink} to="/conduit" color="inherit" underline="none">Tuberías</Link>
           <Link component={RouterLink} to="/tray" color="inherit" underline="none">Bandejas</Link>
           <Link component={RouterLink} to="/panel" color="inherit" underline="none">Tablero</Link>
+          <Link component={RouterLink} to="/bom" color="inherit" underline="none">BOM</Link>
         </Box>
       </Toolbar>
     </AppBar>
