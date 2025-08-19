@@ -1,0 +1,84 @@
+{
+  "cables": {
+    "ampacity": {
+      "Cu": {
+        "PVC": [
+          {
+            "section_mm2": 2.5,
+            "ampacity": 21
+          },
+          {
+            "section_mm2": 4,
+            "ampacity": 28
+          },
+          {
+            "section_mm2": 6,
+            "ampacity": 36
+          },
+          {
+            "section_mm2": 10,
+            "ampacity": 50
+          },
+          {
+            "section_mm2": 16,
+            "ampacity": 68
+          },
+          {
+            "section_mm2": 25,
+            "ampacity": 89
+          },
+          {
+            "section_mm2": 35,
+            "ampacity": 110
+          },
+          {
+            "section_mm2": 50,
+            "ampacity": 140
+          },
+          {
+            "section_mm2": 70,
+            "ampacity": 175
+          },
+          {
+            "section_mm2": 95,
+            "ampacity": 210
+          },
+          {
+            "section_mm2": 120,
+            "ampacity": 240
+          }
+        ]
+      }
+    }
+  },
+  "conduits": {
+    "series": {
+      "EMT": [
+        {
+          "nominal_mm": 20,
+          "internal_area_mm2": 235
+        },
+        {
+          "nominal_mm": 25,
+          "internal_area_mm2": 387
+        },
+        {
+          "nominal_mm": 32,
+          "internal_area_mm2": 704
+        },
+        {
+          "nominal_mm": 40,
+          "internal_area_mm2": 1018
+        },
+        {
+          "nominal_mm": 50,
+          "internal_area_mm2": 1590
+        },
+        {
+          "nominal_mm": 63,
+          "internal_area_mm2": 2790
+        }
+      ]
+    }
+  }
+}

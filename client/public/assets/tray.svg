@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140">
+  <rect width="360" height="140" fill="#fff" />
+  <g transform="translate(20,20)">
+    <rect x="0" y="10" width="320" height="40" fill="#bdbdbd" rx="6" />
+    <g transform="translate(10,15)">
+      <rect x="0" y="0" width="30" height="10" fill="#ff8a80" />
+      <rect x="40" y="0" width="30" height="10" fill="#4fc3f7" />
+      <rect x="80" y="0" width="30" height="10" fill="#ffd54f" />
+    </g>
+    <text x="0" y="110" fill="#333" font-size="12">Bandeja: agrupa cables, ancho y factor de llenado</text>
+  </g>
+</svg>
